@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlorArte - Floristería Profesional</title>
+  <!-- Iconos de Font Awesome -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary-color: #ff7f91;
+      --secondary-color: #fff6f7;
+      --accent-color: #fff;
+      --text-color: #333;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      color: var(--text-color);
+      line-height: 1.6;
+      background-color: var(--secondary-color);
+      scroll-behavior: smooth;
+    }
+
+    a { text-decoration:none; color:inherit; }
+
+    /* Header */
+    header {
+      background-color: var(--primary-color);
+      padding:20px 0;
+      text-align:center;
+      color: var(--accent-color);
+      position: sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1{ font-size:2.5rem; }
+
+    /* Navbar */
+    nav{
+      display:flex;
+      justify-content:center;
+      background-color:#ff98a5;
+      padding:10px 0;
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+    nav a{
+      margin:0 15px;
+      font-weight:bold;
+      color:var(--accent-color);
+      transition:0.3s;
+    }
+    nav a:hover{ color:#ffe4e6; transform:scale(1.1); }
+
+    /* Hero Slider */
+    .hero{
+      position:relative;
+      width:100%;
+      height:80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      text-align:center;
+      color:var(--accent-color);
+    }
+    .hero-slide{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      transition:opacity 1s ease-in-out;
+    }
+    .hero-slide.active{opacity:1;}
+    .hero-content{
+      position:relative;
+      z-index:2;
+      animation:fadeInUp 1s ease forwards;
+    }
+    .hero-content h2{ font-size:3rem; margin-bottom:20px; }
+    .hero-content p{ font-size:1.2rem; margin-bottom:20px; }
+    .hero-content button{
+      background-color:var(--accent-color);
+      color:var(--primary-color);
+      border:none;
+      padding:12px 25px;
+      border-radius:5px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    .hero-content button:hover{ transform:scale(1.05); background-color:#fff6f7; }
+
+    @keyframes fadeInUp{
+      0%{opacity:0; transform:translateY(30px);}
+      100%{opacity:1; transform:translateY(0);}
+    }
+
+    /* Sections */
+    section{
+      padding:60px 20px;
+      max-width:1200px;
+      margin:auto;
+      text-align:center;
+      opacity:0;
+      transform:translateY(30px);
+      transition:opacity 1s ease, transform 1s ease;
+    }
+    section.visible{ opacity:1; transform:translateY(0); }
+    section h2{ font-size:2.5rem; margin-bottom:30px; color:var(--primary-color); }
+
+    /* Services */
+    .services{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-around;
+      gap:20px;
+    }
+    .card{
+      background-color:var(--accent-color);
+      border-radius:15px;
+      padding:20px;
+      flex:1 1 250px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.1);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 25px rgba(0,0,0,0.2);
+    }
+    .card i{
+      font-size:3rem;
+      color:var(--primary-color);
+      margin-bottom:15px;
+    }
+
+    /* Contact */
+    .contact{ display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+    .contact .card{ max-width:450px; }
+    input, textarea{
+      width:100%; padding:10px; margin-bottom:15px;
+      border-radius:5px; border:1px solid #ccc;
+    }
+    button[type="submit"]{
+      width:100%; background-color:var(--primary-color);
+      color:#fff; padding:12px; border:none;
+      border-radius:5px; cursor:pointer;
+      transition:0.3s;
+    }
+    button[type="submit"]:hover{ background-color:#ff5c70; }
+
+    /* Testimonials */
+    .testimonials{ position:relative; overflow:hidden; }
+    .testimonial-slider{
+      display:flex;
+      transition: transform 0.5s ease;
+    }
+    .testimonial{
+      min-width:100%;
+      padding:40px;
+      background-color:#fff;
+      border-radius:15px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.1);
+      margin:10px;
+    }
+    .testimonial p{ font-style:italic; margin-bottom:10px; }
+    .testimonial h4{ font-weight:bold; }
+
+    /* Footer */
+    footer{
+      background-color:var(--primary-color);
+      color:var(--accent-color);
+      padding:20px 0;
+      text-align:center;
+    }
+
+    @media(max-width:768px){ .services, .contact{ flex-direction:column; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FlorArte</h1>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-nosotros">Sobre Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2');"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e');"></div>
+
+    <div class="hero-content">
+      <h2>Flores frescas para cada ocasión</h2>
+      <p>Entrega rápida y diseños únicos que alegran tu día</p>
+      <button onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contáctanos</button>
+    </div>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="sobre-nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>En FlorArte creamos arreglos florales únicos desde hace más de 10 años. Nuestra misión es llenar de color y alegría cada momento especial.</p>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="services">
+      <div class="card">
+        <i class="fas fa-seedling"></i>
+        <h3>Ramos Personalizados</h3>
+        <p>Ramos a medida para cumpleaños, aniversarios y ocasiones especiales.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-gift"></i>
+        <h3>Decoración de Eventos</h3>
+        <p>Transformamos espacios con arreglos que enamoran a todos los invitados.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-truck"></i>
+        <h3>Entrega a Domicilio</h3>
+        <p>Recibe tus flores frescas directamente en la puerta de tu hogar u oficina.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section id="testimonios">
+    <h2>Testimonios</h2>
+    <div class="testimonials">
+      <div class="testimonial-slider">
+        <div class="testimonial">
+          <p>"FlorArte hizo que mi boda fuera increíble con sus flores. ¡Gracias!"</p>
+          <h4>- Ana M.</h4>
+        </div>
+        <div class="testimonial">
+          <p>"Entrega rápida y flores frescas. Muy recomendable."</p>
+          <h4>- Carlos R.</h4>
+        </div>
+        <div class="testimonial">
+          <p>"Excelente servicio y atención personalizada. Me encantó el arreglo."</p>
+          <h4>- María L.</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact">
+      <div class="card">
+        <h3>Envíanos un mensaje</h3>
+        <form>
+          <input type="text" placeholder="Nombre" required>
+          <input type="email" placeholder="Correo" required>
+          <textarea rows="5" placeholder="Mensaje" required></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Información</h3>
+        <p>Email: contacto@florarte.com</p>
+        <p>Teléfono: +502 1234 5678</p>
+        <p>Redes Sociales:</p>
+        <p>
+          <a href="#">Facebook</a> | 
+          <a href="#">Instagram</a> | 
+          <a href="#">WhatsApp</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 FlorArte. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Hero slider
+    let slides = document.querySelectorAll('.hero-slide');
+    let current = 0;
+    setInterval(()=>{
+      slides[current].classList.remove('active');
+      current=(current+1)%slides.length;
+      slides[current].classList.add('active');
+    },5000);
+
+    // Scroll animations
+    const sections=document.querySelectorAll('section');
+    window.addEventListener('scroll',()=>{
+      const triggerBottom=window.innerHeight/5*4;
+      sections.forEach(section=>{
+        const sectionTop=section.getBoundingClientRect().top;
+        if(sectionTop<triggerBottom){ section.classList.add('visible'); }
+      });
+    });
+
+    // Testimonial slider
+    const slider=document.querySelector('.testimonial-slider');
+    let testimonialIndex=0;
+    setInterval(()=>{
+      testimonialIndex=(testimonialIndex+1)%3;
+      slider.style.transform=`translateX(-${testimonialIndex*100}%)`;
+    },4000);
+  </script>
+
+</body>
+</html>
